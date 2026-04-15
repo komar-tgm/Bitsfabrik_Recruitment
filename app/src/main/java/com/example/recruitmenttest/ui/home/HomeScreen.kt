@@ -123,7 +123,7 @@ fun HomeScreen(
 
                     LandscapeTourDetailView(
                         selectedTourId = state.value.selectedTourID,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.padding(it).fillMaxSize()
                     )
                 }
             }
