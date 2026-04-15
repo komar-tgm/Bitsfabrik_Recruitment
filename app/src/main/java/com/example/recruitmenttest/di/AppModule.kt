@@ -9,6 +9,7 @@ import com.example.recruitmenttest.domain.repository.contact.ContactRepository
 import com.example.recruitmenttest.domain.repository.contact.ContactRepositoryImpl
 import com.example.recruitmenttest.domain.repository.tour.TourRepository
 import com.example.recruitmenttest.domain.repository.tour.TourRepositoryImpl
+import com.example.recruitmenttest.presentation.home.HomeViewModel
 import org.koin.dsl.module
 
 val appModule = module {
@@ -23,4 +24,6 @@ val appModule = module {
     single<TourRepository> { TourRepositoryImpl(get() ) }
     single<ContactRepository> { ContactRepositoryImpl(get() ) }
 
+    // Viewmodels
+    factory { HomeViewModel(get()) }
 }
