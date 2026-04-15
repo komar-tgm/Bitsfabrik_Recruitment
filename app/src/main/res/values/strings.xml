@@ -4,4 +4,5 @@
     <!-- Home Screen -->
     <string name="btn_all">ALL</string>
     <string name="btn_top5">TOP 5</string>
+    <string name="list_item_price">Price: %s€</string>
 </resources>

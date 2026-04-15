@@ -7,7 +7,11 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.recruitmenttest.R
 import com.example.recruitmenttest.data.model.Tour
+import com.example.recruitmenttest.utils.DateUtils
+import com.example.recruitmenttest.utils.PriceUtils
 
 @Composable
 fun TourListItem(
@@ -25,14 +29,15 @@ fun TourListItem(
                 Text(tour.shortDescription)
             },
             overlineContent = {
-                Text(tour.endDate)
+                Text(DateUtils.formatDate(tour.endDate))
             },
             leadingContent = {
                 // Image
             },
             trailingContent = {
+                val formattedPrice = PriceUtils.formatPrice(tour.price)
                 Column{
-                    Text("Price: ${tour.price}€")
+                    Text(stringResource(R.string.list_item_price, formattedPrice))
                     Spacer(modifier = Modifier.weight(1f))
                 }
             }
