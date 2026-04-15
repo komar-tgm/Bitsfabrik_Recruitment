@@ -17,7 +17,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import com.example.recruitmenttest.presentation.detail.TourDetailContract
 import com.example.recruitmenttest.presentation.detail.TourDetailViewModel
-import com.example.recruitmenttest.ui.detail.composables.TourContent
+import com.example.recruitmenttest.ui.detail.composables.TourDetailContent
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -65,7 +65,7 @@ fun TourDetailScreen(
         Column(
             modifier = Modifier.padding(it)
         ) {
-            TourContent(
+            TourDetailContent(
                 state = state.value
             ) {
                 viewModel.handleIntent(TourDetailContract.Intent.OnBookClicked)

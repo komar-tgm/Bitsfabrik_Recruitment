@@ -3,15 +3,20 @@ package com.example.recruitmenttest.presentation.home
 import com.example.recruitmenttest.data.model.Tour
 
 object HomeContract {
+    enum class ListType {
+        ALL,
+        TOP5
+    }
     data class State(
         val isLoading: Boolean = false,
-        val tours: List<Tour> = emptyList()
+        val tours: List<Tour> = emptyList(),
+        val currentList: ListType = ListType.ALL,
+        val selectedTourID: Long? = null
     )
 
     sealed class Intent {
-        object LoadAllTours: Intent()
-        object LoadTop5Tours: Intent()
-        data class NavigateToTourDetail(val tourID: Long): Intent()
+        data class LoadTours(val listType: ListType): Intent()
+        data class OnTourClicked(val tourID: Long): Intent()
     }
 
     sealed class Effect {

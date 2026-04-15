@@ -12,14 +12,25 @@ class HomeViewModel(
 ) {
     override fun handleIntent(intent: HomeContract.Intent) {
         when(intent) {
-            HomeContract.Intent.LoadAllTours -> loadAllTours()
-            HomeContract.Intent.LoadTop5Tours -> loadTop5Tours()
-            is HomeContract.Intent.NavigateToTourDetail -> navigateToTourDetail(intent.tourID)
+            is HomeContract.Intent.LoadTours -> loadTours(intent.listType)
+            is HomeContract.Intent.OnTourClicked -> handleTourClicked(intent.tourID)
+        }
+    }
+
+    private fun handleTourClicked(tourID: Long) {
+        setState { copy(selectedTourID = tourID) }
+        navigateToTourDetail(tourID)
+    }
+
+    private fun loadTours(listType: HomeContract.ListType) {
+        when(listType) {
+            HomeContract.ListType.ALL -> loadAllTours()
+            HomeContract.ListType.TOP5 -> loadTop5Tours()
         }
     }
 
     private fun loadAllTours() {
-        setState { copy(isLoading = true) }
+        setState { copy(isLoading = true, currentList = HomeContract.ListType.ALL, selectedTourID = null) }
         viewModelScope.launch {
             tourRepository.getAllTours()
                 .onSuccess { tours ->
@@ -35,7 +46,7 @@ class HomeViewModel(
     }
 
     private fun loadTop5Tours() {
-        setState { copy(isLoading = true) }
+        setState { copy(isLoading = true, currentList = HomeContract.ListType.TOP5, selectedTourID = null) }
         viewModelScope.launch {
             tourRepository.getTop5Tours()
                 .onSuccess { tours ->

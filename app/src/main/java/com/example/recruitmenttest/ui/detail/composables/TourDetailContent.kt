@@ -25,7 +25,7 @@ import com.example.recruitmenttest.presentation.detail.TourDetailContract
 import com.example.recruitmenttest.utils.DateUtils
 
 @Composable
-fun TourContent(
+fun TourDetailContent(
     state: TourDetailContract.State,
     onBookClicked: () -> Unit
 ) {
@@ -69,7 +69,7 @@ fun TourContent(
                     Image(
                         painterResource(R.drawable.imaginary_logo),
                         modifier = Modifier.size(24.dp),
-                        contentDescription = ""
+                        contentDescription = "Default img"
                     )
                     Spacer(modifier = Modifier.weight(1f))
                     Text(stringResource(R.string.detail_book))
