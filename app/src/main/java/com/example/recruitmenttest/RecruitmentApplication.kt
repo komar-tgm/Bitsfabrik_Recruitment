@@ -1,4 +1,16 @@
 package com.example.recruitmenttest
 
-class RecruitmentApplication {
+import android.app.Application
+import com.example.recruitmenttest.di.appModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
+
+class RecruitmentApplication: Application() {
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@RecruitmentApplication)
+            modules(appModule)
+        }
+    }
 }
