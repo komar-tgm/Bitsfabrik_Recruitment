@@ -11,8 +11,9 @@ data class Tour(
     val title: String = "",
     val shortDescription: String= "",
     val description: String = "",
-    val thumb: String= "",
-    val startDate: String= "",
-    val endDate: String= "",
+    val thumb: String = "",
+    val image: String = "",
+    val startDate: String = "",
+    val endDate: String = "",
     val price: Double = 0.0
 )

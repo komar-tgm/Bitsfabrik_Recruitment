@@ -38,7 +38,7 @@ fun TourDetailContent(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             AsyncImage(
-                tour.thumb,
+                tour.image,
                 contentDescription = tour.title,
                 modifier = Modifier.fillMaxWidth()
             )
