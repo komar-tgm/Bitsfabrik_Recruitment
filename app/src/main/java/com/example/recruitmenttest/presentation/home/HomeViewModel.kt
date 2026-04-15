@@ -13,8 +13,8 @@ class HomeViewModel(
     override fun handleIntent(intent: HomeContract.Intent) {
         when(intent) {
             HomeContract.Intent.LoadAllTours -> loadAllTours()
-            HomeContract.Intent.LoadTop5Tours -> {}
-            is HomeContract.Intent.NavigateToTourDetail -> {}
+            HomeContract.Intent.LoadTop5Tours -> loadTop5Tours()
+            is HomeContract.Intent.NavigateToTourDetail -> navigateToTourDetail(intent.tourID)
         }
     }
 
@@ -35,10 +35,22 @@ class HomeViewModel(
     }
 
     private fun loadTop5Tours() {
-
+        setState { copy(isLoading = true) }
+        viewModelScope.launch {
+            tourRepository.getTop5Tours()
+                .onSuccess { tours ->
+                    setState { copy(isLoading = false, tours = tours) }
+                    sendEffect(HomeContract.Effect.LogAPIResponse("Loading top5 data successfully $tours"))
+                }
+                .onFailure { err ->
+                    val msg = err.message ?: "Unknown error"
+                    setState { copy(isLoading = false) }
+                    sendEffect(HomeContract.Effect.LogAPIResponse(msg))
+                }
+        }
     }
 
     private fun navigateToTourDetail(tourID: Long) {
-
+        sendEffect(HomeContract.Effect.NavigateToTourDetail(tourID))
     }
 }

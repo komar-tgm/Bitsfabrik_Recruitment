@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Recruitment Test</string>
+
+    <!-- Home Screen -->
+    <string name="btn_all">ALL</string>
+    <string name="btn_top5">TOP 5</string>
 </resources>
