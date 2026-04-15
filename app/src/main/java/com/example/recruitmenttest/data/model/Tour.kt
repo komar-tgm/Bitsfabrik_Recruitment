@@ -2,6 +2,9 @@ package com.example.recruitmenttest.data.model
 
 import kotlinx.serialization.Serializable
 
+/**
+ * Tour DTO
+ */
 @Serializable
 data class Tour(
     val id: Long = 0L,

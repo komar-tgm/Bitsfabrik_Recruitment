@@ -43,10 +43,12 @@ fun HomeScreen(
     val state = viewModel.state.collectAsState()
     val orientation = LocalConfiguration.current.orientation
 
+    // on launch/composition -> request tours from viewmodel, depending on with list is selected
     LaunchedEffect(Unit) {
         viewModel.handleIntent(HomeContract.Intent.LoadTours(listType = state.value.currentList))
     }
 
+    // collecting and handling effects
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when(effect) {
@@ -89,41 +91,33 @@ fun HomeScreen(
             )
         }
     ) {
+        // lift HomeContent out of statements and store for both cases -> reduce boilerplate
+        val homeContent: @Composable (Modifier) -> Unit = { modifier ->
+            HomeContent(
+                modifier = modifier,
+                tours = state.value.tours,
+                onAllClicked = {
+                    viewModel.handleIntent(HomeContract.Intent.LoadTours(HomeContract.ListType.ALL))
+                },
+                onTop5Clicked = {
+                    viewModel.handleIntent(HomeContract.Intent.LoadTours(HomeContract.ListType.TOP5))
+                },
+                onTourClicked = { tourID ->
+                    viewModel.handleIntent(HomeContract.Intent.OnTourClicked(tourID))
+                }
+            )
+        }
+
+        // handling the Orientation here
         when (orientation) {
             Configuration.ORIENTATION_PORTRAIT -> {
-                HomeContent(
-                    modifier = Modifier.padding(it),
-                    tours = state.value.tours,
-                    onAllClicked = {
-                        viewModel.handleIntent(HomeContract.Intent.LoadTours(HomeContract.ListType.ALL))
-                    },
-                    onTop5Clicked = {
-                        viewModel.handleIntent(HomeContract.Intent.LoadTours(HomeContract.ListType.TOP5))
-                    },
-                    onTourClicked = { tourID ->
-                        viewModel.handleIntent(HomeContract.Intent.OnTourClicked(tourID))
-                    }
-                )
+                homeContent(Modifier.padding(it))
             }
             Configuration.ORIENTATION_LANDSCAPE -> {
                 Row(
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    HomeContent(
-                        modifier = Modifier
-                            .padding(it)
-                            .fillMaxWidth(.5f),
-                        tours = state.value.tours,
-                        onAllClicked = {
-                            viewModel.handleIntent(HomeContract.Intent.LoadTours(HomeContract.ListType.ALL))
-                        },
-                        onTop5Clicked = {
-                            viewModel.handleIntent(HomeContract.Intent.LoadTours(HomeContract.ListType.TOP5))
-                        },
-                        onTourClicked = { tourID ->
-                            viewModel.handleIntent(HomeContract.Intent.OnTourClicked(tourID))
-                        }
-                    )
+                    homeContent(Modifier.padding(it).fillMaxWidth(.5f))
 
                     LandscapeTourDetailView(
                         selectedTourId = state.value.selectedTourID,

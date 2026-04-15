@@ -5,6 +5,9 @@ import com.example.recruitmenttest.domain.repository.tour.TourRepository
 import com.example.recruitmenttest.presentation.base.BaseViewModel
 import kotlinx.coroutines.launch
 
+/**
+ * concrete viewmodel implementation for Tour details
+ */
 class TourDetailViewModel(
     private val tourRepository: TourRepository
 ): BaseViewModel<TourDetailContract.State, TourDetailContract.Intent, TourDetailContract.Effect>(
@@ -39,6 +42,6 @@ class TourDetailViewModel(
     }
 
     private fun onBookClicked() {
-
+        // does nothing as of example
     }
 }

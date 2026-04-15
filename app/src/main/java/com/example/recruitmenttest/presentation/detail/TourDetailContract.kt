@@ -2,6 +2,9 @@ package com.example.recruitmenttest.presentation.detail
 
 import com.example.recruitmenttest.data.model.Tour
 
+/**
+ * Definition of Contract for Tour details
+ */
 object TourDetailContract {
     data class State(
         val isLoading: Boolean = false,

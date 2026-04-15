@@ -9,6 +9,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
+/**
+ * BaseViewModel for MVI handling which provides the basic functions and components to prevent boilerplate for every sub-viewmodel
+ * every viewmodel should provide only one state to its screen
+ * effects should be collected inside the screens
+ * intents should be triggered from screens and handled inside of viewmodel
+ */
 abstract class BaseViewModel<State, Intent, Event>(initialState: State) : ViewModel() {
 
     private val _state = MutableStateFlow(initialState)

@@ -29,10 +29,13 @@ fun TourDetailScreen(
 ) {
     val TAG = "TOURDETAILSCREEN"
     val state = viewModel.state.collectAsState()
+
+    // load tour details on launch/recomposition
     LaunchedEffect(Unit) {
         viewModel.handleIntent(TourDetailContract.Intent.LoadTour(tourID))
     }
 
+    // collecting and handling effects
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when(effect) {

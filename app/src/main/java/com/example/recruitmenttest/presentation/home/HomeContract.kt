@@ -2,11 +2,15 @@ package com.example.recruitmenttest.presentation.home
 
 import com.example.recruitmenttest.data.model.Tour
 
+/**
+ * Definition of Contract for home screen
+ */
 object HomeContract {
     enum class ListType {
         ALL,
         TOP5
     }
+
     data class State(
         val isLoading: Boolean = false,
         val tours: List<Tour> = emptyList(),

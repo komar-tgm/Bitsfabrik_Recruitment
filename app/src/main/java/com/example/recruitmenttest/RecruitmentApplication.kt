@@ -8,6 +8,7 @@ import org.koin.core.context.startKoin
 class RecruitmentApplication: Application() {
     override fun onCreate() {
         super.onCreate()
+        // init Koin
         startKoin {
             androidContext(this@RecruitmentApplication)
             modules(appModule)

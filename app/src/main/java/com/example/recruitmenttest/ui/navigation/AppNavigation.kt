@@ -9,6 +9,9 @@ import com.example.recruitmenttest.ui.detail.TourDetailScreen
 import com.example.recruitmenttest.ui.home.HomeScreen
 import kotlinx.serialization.Serializable
 
+/**
+ * Definition of navigation using Serializable Routes for safety
+ */
 @Serializable object HomeRoute
 @Serializable data class TourDetailRoute(val tourID: Long)
 @Composable

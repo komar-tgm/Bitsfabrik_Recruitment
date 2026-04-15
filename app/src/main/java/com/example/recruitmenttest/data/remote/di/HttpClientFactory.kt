@@ -8,6 +8,9 @@ import io.ktor.client.plugins.logging.*
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
+/**
+ * set up and config of httpClient using ktor and base url
+ */
 val httpClient: HttpClient = HttpClient(OkHttp) {
     defaultRequest {
         url("https://bitsfabrik.com/projekte/imaginary/api/")

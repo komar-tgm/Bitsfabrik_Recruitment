@@ -13,6 +13,9 @@ import com.example.recruitmenttest.presentation.detail.TourDetailViewModel
 import com.example.recruitmenttest.presentation.home.HomeViewModel
 import org.koin.dsl.module
 
+/**
+ * Koin for dependency injection in this project
+ */
 val appModule = module {
     // Network
     single { httpClient }

@@ -5,6 +5,9 @@ import com.example.recruitmenttest.domain.repository.tour.TourRepository
 import com.example.recruitmenttest.presentation.base.BaseViewModel
 import kotlinx.coroutines.launch
 
+/**
+ * concrete viewmodel implementation for home
+ */
 class HomeViewModel(
     private val tourRepository: TourRepository
 ): BaseViewModel<HomeContract.State, HomeContract.Intent, HomeContract.Effect>(
