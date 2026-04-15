@@ -79,7 +79,9 @@ fun HomeScreen(
                 },
                 actions = {
                     IconButton(
-                        onClick = {}
+                        onClick = {
+                            // does nothing as per example
+                        }
                     ) {
                         Icon(
                             imageVector = Icons.Default.MoreVert,
