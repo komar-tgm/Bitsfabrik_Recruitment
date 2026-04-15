@@ -5,4 +5,9 @@
     <string name="btn_all">ALL</string>
     <string name="btn_top5">TOP 5</string>
     <string name="list_item_price">PRICE: %s€</string>
+
+    <!-- Detail Screen -->
+    <string name="detail_bookable">BOOKABLE</string>
+    <string name="detail_date_range">%1s - %2s</string>
+    <string name="detail_book">CALL TO BOOK</string>
 </resources>
